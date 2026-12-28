@@ -1,0 +1,11 @@
+{
+  "is": { "type": "language", "title": "Spanish" },
+  "needs": [
+    { "need": { "type": "kit", "title": "SpanishLanguageKit" } }
+  ],
+  "language-details": {
+    "supports": ["written"],
+    "translated-name": "Español",
+    "iso-639-1-code": "es"
+  }
+}
