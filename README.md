@@ -22,3 +22,7 @@ out-of-scope items.
 The frozen English-syntax control is
 [tests/controls/english-basic](tests/controls/english-basic/README.md). It must
 keep building while Spanish grammar work proceeds.
+
+The pinned English grammar reference is
+[grammar/english-10.2.preform](grammar/english-10.2.preform); it is a reference
+artifact and is not loaded by Inform.
