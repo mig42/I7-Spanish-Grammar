@@ -8,4 +8,17 @@ It's still in a very rough state.
 The main goal is to enable people whose native language is Spanish to write interactive fiction in their own mother
 tonge, hopefully lowering the entry barrier to the world of IF.
 
-It's intended to be used with Sebastián Argañaraz's [Spanish extension](https://github.com/sarganar/I7-Spanish).
+For the Spanish language of play, it is intended to be used with Sebastián
+Argañaraz's [Spanish extension](https://github.com/sarganar/I7-Spanish). The
+current written-only baseline does not require that extension.
+
+## Baseline and tests
+
+The current M0 baseline is written-only: it provides a Spanish language of
+syntax, not yet a Spanish language of play. See [BASELINE.md](BASELINE.md) for
+the pinned revisions, build/test commands, current limitations, and the
+out-of-scope items.
+
+The frozen English-syntax control is
+[tests/controls/english-basic](tests/controls/english-basic/README.md). It must
+keep building while Spanish grammar work proceeds.
