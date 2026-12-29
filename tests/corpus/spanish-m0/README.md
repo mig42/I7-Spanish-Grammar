@@ -41,7 +41,7 @@ not acceptable expected outcomes.
 | Case | Target | What it exercises |
 |---|---|---|
 | `m2-copular-assertion` | M2 | `La cocina es un room.` A copular assertion with Spanish articles and word order. The kind stays the English library word `room`, following the M2 stepping-stone slice. |
-| `m4-vocabulary-copular` | M4 | `La cocina es una habitación.` The fully Spanish form of the same assertion; `habitación` needs a Spanish source-vocabulary mapping for `room`. The M4 boundary decides whether that is an alias or translated library source. |
+| `m4-vocabulary-copular` | M4 | `La cocina es una habitación.` The fully Spanish form of the same assertion; `habitación` needs a Spanish source-vocabulary alias for the English-canonical `room` kind. Translated libraries are excluded. |
 | `m5-declarations-object-creation` | M5 | `Hay una mesa en la cocina.` An existential declaration with location. |
 | `m5-properties-relations` | M5 | `La manzana está sobre la mesa.` `estar` with a support relation between author-named objects. |
 | `m5-rules-phrases` | M5 | `Antes de examinar al jugador: decir "Hola".` A before rule about the built-in player and a say phrase; there is no declaration preamble. |

@@ -6,8 +6,9 @@ Compiler paths under `inform/` refer to the pinned Inform checkout described in
 Short answer:
 
 - **Spanish language of play (LOP), English source syntax:** no. English-syntax
-  extensions still parse and load normally. This is the normal way to ship a
-  non-English game.
+  extensions still parse and load normally. This is a normal upstream Inform
+  setup and an intermediate development configuration for this project; the M6
+  target also requires Spanish source.
 - **Spanish language of syntax (LOS), current English-copy grammar:** no.
   The Spanish grammar still accepts English, so English-syntax libraries and
   extensions work.
@@ -56,7 +57,7 @@ files. They are not optional extensions that can be excluded.
 That gives two hard constraints:
 
 1. A Spanish LOS grammar must accept the English syntax used by Basic Inform
-   and Standard Rules, unless those libraries are translated.
+   and Standard Rules. Those libraries must remain in English.
 2. The mandatory English Language extension must run even in a Spanish build.
    Its default `The language of play is usually the English language`
    (`inform/inform7/Internal/Extensions/Graham Nelson/English Language.i7xd/Source/English Language.i7x:37`) requires an English
@@ -78,14 +79,14 @@ Spanish LOP -> SpanishLanguageKit -> Spanish Language by Sebastian Arg
 
 It is not parsed "in Spanish". It is parsed with the project's active grammar.
 With the current English-copy Spanish grammar, it parses as English source. A
-future Spanish-only grammar would reject it unless it is translated or the
-grammar remains bilingual. Compatibility with 10.2 is a separate issue.
+Spanish-only grammar would reject it; the grammar must be bilingual.
+Compatibility with 10.2 is a separate issue.
 
 ## Scenario table
 
 | LOS | LOP | Active grammar | English-syntax extension parses? |
 |---|---|---|---|
-| English | Spanish | English | Yes. This is the normal Spanish-play setup. |
+| English | Spanish | English | Yes. This is an intermediate development configuration for this project; the M6 target also requires Spanish source. |
 | Spanish | English | Spanish (currently an English copy) | Yes, **because the copy still accepts English**. |
 | Spanish | English | Spanish-only | Fails. Basic Inform and Standard Rules fail first. |
 | Spanish | Spanish | Spanish-only | Fails for the same reason; additionally, the English Language extension's language value is missing. |
@@ -128,8 +129,12 @@ these is needed:
    loading is built around one global grammar, so it is not a small change.
 3. **Translate the whole corpus.** Translate Basic Inform, Standard Rules,
    Sebastian's extension, and any other extension into Spanish, then use a
-   Spanish-only grammar. This is the cleanest conceptual result but the largest
-   maintenance burden.
+   Spanish-only grammar. The project does not pursue this option: it would stop
+   Spanish writers from using existing English-syntax extensions and packages,
+   and would be an ongoing translation and support burden.
+
+The project's direction is option 1: the bilingual grammar, which is still to be
+built.
 
 ## Practical position
 
@@ -138,23 +143,26 @@ these is needed:
   10.2 compatibility). The only automatic additions are the Spanish play kit
   and its extension, which are supposed to be there.
 - If you write source in Spanish, use the bilingual Spanish grammar and keep
-  English available for libraries and extensions. That is the current
-  direction of this grammar repository, with the caveat that its Spanish layer
-  is not built yet.
-- Do not switch to a Spanish-only grammar until the source libraries and the
-  desired extensions have been translated, or until per-extension language
-  support exists.
-- A full Spanish LOS + Spanish LOP build remains blocked by the missing English
-  natural-language value in addition to the play-kit port.
+  English available for libraries and extensions. That is the settled
+  direction of this grammar repository, so Spanish writers can keep using
+  English-syntax extensions and packages; the Spanish layer is not built yet.
+- Do not switch to a Spanish-only grammar. It would reject English-syntax
+  Basic Inform, Standard Rules, and extensions; the bilingual grammar is the
+  supported direction.
+- M6 requires Spanish for both LOS and LOP. The full build is currently blocked
+  by the missing English natural-language value and the play-kit port; both are
+  M6 work ([E7-T02](https://github.com/mig42/I7-Spanish-Grammar/issues/43) and
+  [E8](https://github.com/mig42/I7-Spanish-Grammar/issues/17)).
 
-For the current repository, that means:
+For this repository, that means:
 
 - `(written in Spanish)` + English LOP: valid current smoke setup; no Spanish
   kit or extension is pulled in.
 - `(in Spanish)` + English LOS: the realistic route for porting Sebastian's
   play pack now.
-- `(written in Spanish, played in Spanish)`: deferred until the compiler
-  natural-language-value issue and the M6 play-kit port are resolved; see
+- `(written in Spanish, played in Spanish)`: the M6 target; currently blocked
+  until the compiler natural-language-value issue and the M6 play-kit port are
+  resolved; see
   [the working model](working-model.md) and the
   [M6 milestone](https://github.com/mig42/I7-Spanish-Grammar/milestones).
 
