@@ -23,7 +23,7 @@ from earlier work.
 | `inweb` | Commit `43c9a871` | Detached checkout |
 | `intest` | Branch `master`, commit `00857f4` | Has a local platform modification, described below |
 | `I7-Spanish` | Branch `r10.1`, commit `927cd46` | Has one local uncommitted modification, described below; no 10.2 branch or release upstream |
-| `I7-Spanish-Grammar` | Base `main` at `7b33ae4` (E0-T01/T02/T03 merged); E0-T04 at `b6b5797`; E0-T05 runner on top | The language bundle is unchanged from `50a0b88`; E0-T06 refreshes the pins after merge |
+| `I7-Spanish-Grammar` | Verified E0 merged revision `43920b2` (E0-T01 through E0-T05 merged) | The language bundle is unchanged from `50a0b88` |
 | English grammar reference | `grammar/english-10.2.preform`; SHA-256 `2caff389d72abcaadad40d1e8eb395b0f0fdf63f8aa9dc039762883f45307106` | Exact copy of the generated English grammar at `inform` commit `1f14b4730`; not loaded by Inform |
 
 The workspace root is not a Git repository. The `Prueba.inform` project,
@@ -31,16 +31,19 @@ The workspace root is not a Git repository. The `Prueba.inform` project,
 
 The E0 grammar-repository stack revisions are:
 
-| Branch | Revision |
+| Stage | Revision |
 |---|---|
+| `main` after E0-T04/T05 | `43920b2` |
 | `e0-t03-english-control` | `b0a320b` |
 | `e0-t01-baseline-manifest` | `742d4c5` |
 | `e0-t02-english-grammar-baseline` | `6f12e21` |
 | `e0-t04-spanish-corpus` | `b6b5797` |
-| `e0-t05-baseline-runner` | current branch; E0-T06 records the merged revision |
+| `e0-t05-baseline-runner` | `bc8675d` |
 
-If the stack is merged with squash or rebase, these IDs change; E0-T06
-refreshes this table with the merged `main` revision at the M0 gate.
+E0-T01 through E0-T05 were merged with merge commits; the verified merged
+revision is `43920b2`. E0-T06 verified these pins at the M0 gate. If a future
+stack is merged with squash or rebase, refresh this table with the resulting
+`main` revision.
 
 ## English grammar baseline
 
@@ -115,9 +118,20 @@ Outside these changes, no other uncommitted modifications were present in
 
 ## Toolchain bootstrap
 
-The current baseline was validated in an already bootstrapped workspace with
-built Inform tools. A from-scratch toolchain rebuild remains a useful
-verification for the M0 gate.
+The baseline was validated in the already bootstrapped workspace and again from
+clean Git worktrees at the pinned revisions, bootstrapped from scratch, on
+2026-12-29. The fresh checkouts were `inform` `1f14b4730`, `inweb` `43c9a871`,
+`intest` `00857f4`, and `I7-Spanish-Grammar` `43920b2`. The three bootstrap
+commands below succeeded, and
+`tools/run-baseline.sh --workspace <fresh-workspace>` passed with the same
+recorded results: compiler regression tests 7/7, English control passed, seven
+expected Spanish failures, and zero unexpected results. The fresh bootstrap
+regenerated the local
+`intest/inprint/inprint.mk`; its content differs from the workspace copy only
+in the absolute checkout paths. The `I7-Spanish` checkout is not needed for the
+written-only baseline runner; its local `Contents.w` edit is deferred LOP work
+and is not part of this bootstrap. The full fresh-bootstrap and runner logs are
+in the workspace M0 gate evidence under `docs/plan/gates/M0-gate/`.
 
 The upstream build path is:
 
@@ -248,6 +262,24 @@ Run the corpus through the baseline runner described above. Expected and
 observed at M0: the compiler suite passes, the English control passes, and all
 seven Spanish cases fail as expected.
 
+## M0 gate verification
+
+The M0 gate was completed on 2026-12-29 against the merged E0 stack at
+`43920b2`. The decision is **GO**. The captured runner output in the workspace
+gate evidence shows:
+
+- compiler `inflections-test`: all 7 cases succeeded;
+- English control: passed;
+- Spanish corpus: 7 expected failures, 0 unexpected;
+- known Spanish `Index.txt` warnings: 1;
+- overall result: PASS, exit 0.
+
+The same result was reproduced from the fresh checkout described under
+Toolchain bootstrap. The pinned revisions and local modifications were verified
+against the table above. The full gate note records the residual risks and the
+M1/E1 task plan; the gate evidence is outside this repository because the
+workspace root is not under version control.
+
 ## Known limitations
 
 - The Spanish `Syntax.preform` is an exact copy of the English grammar except
@@ -274,7 +306,8 @@ seven Spanish cases fail as expected.
 
 E0-T04 and E0-T05 added the Spanish expected-outcome corpus, its expected
 results, and the runner's success-detection method to this manifest. E0-T06
-refreshes the grammar-repository stack pins at the M0 gate.
+refreshed the grammar-repository stack pins, recorded the fresh-checkout
+validation, and closed the M0 gate.
 
 ## Changing the baseline
 
