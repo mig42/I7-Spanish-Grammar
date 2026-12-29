@@ -85,8 +85,8 @@ grammar-only helper nonterminal and use it in the existing production:
 ```Preform
 <instead-word> ::=
     instead |
-    en vez de |
-    en lugar de
+    en su lugar |
+    en cambio
 
 <instead-keyword> ::=
     <instead-word> ... |
@@ -97,6 +97,8 @@ The parent still has the same two productions, with the same match numbers.
 The helper itself has no C consumer; it only recognises words. This pattern can
 accommodate multi-word Spanish keywords, but you must verify that the parent's
 wildcard ranges (`GET_RW`) and the C consumer still see the shape they expect.
+`en vez de` is not a standalone replacement for the trailing `instead` marker;
+it belongs to the `instead of ...` construction.
 
 For the data tables that the C code reads directly, the same principle applies
 to table shape. For example, `<definite-article-table>` is consumed by

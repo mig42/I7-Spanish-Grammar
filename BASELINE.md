@@ -110,8 +110,10 @@ These are present in the working tree at baseline:
   generated platform makefile, not an upstream source change.
 - `I7-Spanish/Spanish/Inter/SpanishLanguageKit/Contents.w` has
   `Web Syntax Version: 2` removed. The modification is uncommitted and belongs
-  to the deferred LOP port. A fresh clone of `I7-Spanish` will not contain this
-  edit; reapply it before attempting play-kit work.
+  to the deferred LOP port. Before M6 it must be captured as a committed patch
+  in the maintained fork, or, only if maintaining a fork is not feasible,
+  documented as a reproducible patching procedure; a fresh clone of
+  `I7-Spanish` must not depend on this undocumented local edit.
 - `I7-Spanish-Grammar` has the E0-T03 English control fixture added. It is not a
   change to the Spanish language data.
 
@@ -132,7 +134,8 @@ regenerated the local
 `intest/inprint/inprint.mk`; its content differs from the workspace copy only
 in the absolute checkout paths. The `I7-Spanish` checkout is not needed for the
 written-only baseline runner; its local `Contents.w` edit is deferred LOP work
-and is not part of this bootstrap. The full fresh-bootstrap and runner logs are
+and is not part of this bootstrap; the Local environment changes section records
+the M6 reproducibility requirement. The full fresh-bootstrap and runner logs are
 in the workspace M0 gate evidence under `docs/plan/gates/M0-gate/`.
 
 The upstream build path is:
