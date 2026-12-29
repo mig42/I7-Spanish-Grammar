@@ -23,7 +23,7 @@ from earlier work.
 | `inweb` | Commit `43c9a871` | Detached checkout |
 | `intest` | Branch `master`, commit `00857f4` | Has a local platform modification, described below |
 | `I7-Spanish` | Branch `r10.1`, commit `927cd46` | Has one local uncommitted modification, described below; no 10.2 branch or release upstream |
-| `I7-Spanish-Grammar` | Base `main` at `50a0b88`; E0 stack revisions recorded below | The language bundle is unchanged from `50a0b88` |
+| `I7-Spanish-Grammar` | Base `main` at `7b33ae4` (E0-T01/T02/T03 merged); E0-T04 at `b6b5797`; E0-T05 runner on top | The language bundle is unchanged from `50a0b88`; E0-T06 refreshes the pins after merge |
 | English grammar reference | `grammar/english-10.2.preform`; SHA-256 `2caff389d72abcaadad40d1e8eb395b0f0fdf63f8aa9dc039762883f45307106` | Exact copy of the generated English grammar at `inform` commit `1f14b4730`; not loaded by Inform |
 
 The workspace root is not a Git repository. The `Prueba.inform` project,
@@ -35,10 +35,12 @@ The E0 grammar-repository stack revisions are:
 |---|---|
 | `e0-t03-english-control` | `b0a320b` |
 | `e0-t01-baseline-manifest` | `742d4c5` |
-| `e0-t02-english-grammar-baseline` | this commit |
+| `e0-t02-english-grammar-baseline` | `6f12e21` |
+| `e0-t04-spanish-corpus` | `b6b5797` |
+| `e0-t05-baseline-runner` | current branch; E0-T06 records the merged revision |
 
-If the stack is merged with squash or rebase, these IDs change; refresh this
-table at the M0 gate.
+If the stack is merged with squash or rebase, these IDs change; E0-T06
+refreshes this table with the merged `main` revision at the M0 gate.
 
 ## English grammar baseline
 
@@ -130,8 +132,9 @@ The upstream build path is:
    `bash scripts/first.sh` from inside `inform/`. See
    <https://github.com/ganelson/inform> and the checkout's `README.md`.
 
-The platform prerequisites are Git, Bash, Make, and a C compiler. The Inform
-README recommends Clang in preference to GCC. The local `intest/inprint/inprint.mk`
+The platform prerequisites are Git, Bash, Make, python3, and a C compiler. The
+baseline runner uses python3 to read the JSON corpus manifest. The Inform README
+recommends Clang in preference to GCC. The local `intest/inprint/inprint.mk`
 records this workspace's Linux/Clang settings.
 
 ## Baseline commands and observed results
@@ -181,12 +184,69 @@ Expected and observed: the graph contains the English kits and English
 Language, plus `language: Spanish`; it contains no `SpanishLanguageKit` and no
 Spanish extension. This confirms that the baseline is written-only.
 
+### Baseline runner
+
+After the toolchain is bootstrapped, the baseline is one command. From the
+grammar repository root:
+
+```bash
+cd "$WORKSPACE/I7-Spanish-Grammar"
+./tools/run-baseline.sh
+```
+
+From anywhere, point it at the workspace:
+
+```bash
+I7-Spanish-Grammar/tools/run-baseline.sh --workspace "$WORKSPACE"
+```
+
+The runner verifies the English grammar reference against the SHA-256 in this
+manifest, runs the compiler regression suite, builds the English control, and
+builds every Spanish corpus case. It copies each project into a disposable
+build directory, so the versioned fixtures are not built in place. On a
+successful run the default temporary directory is removed; on a failure it is
+kept, and `--keep` or `--build-dir DIR` leaves logs and build products for
+inspection.
+
+The runner also rejects a manifest whose case ids are unsafe path components,
+whose `supported` list disagrees with the cases expected to pass, or whose
+corpus directory contains an unlisted project.
+
+Expected and observed at M0: the compiler suite passes, the English control
+passes, and all seven Spanish corpus cases fail as expected. The summary prints
+counts of passed, expected-failed, and unexpected results.
+
+Success detection does not rely on the process exit code. A translation is
+treated as successful only when the console reports `Translation succeeded:`
+and a non-empty `Build/output.ulx` exists; inbuild has printed `Build failed`
+while exiting 0. An expected failure must be a normal source-level translation
+failure: exit code 0, `Translation failed:` in the console, a source-linked
+`Problem.` in `Problems.html`, no non-empty story file, and none of the infrastructure
+signatures the runner rejects (missing project files or language-bundle links,
+missing extensions/kits/languages, Preform language-definition errors,
+localisation load failures, crashes, or Inform internal errors). The known
+non-fatal missing Spanish `Index.txt` localisation warning is counted in the
+summary and ignored; any other localisation load failure fails the run.
+
 ### Spanish cases
 
-The Spanish expected-outcome corpus is planned in E0-T04 and is not part of
-this commit. At M0, every Spanish source case is expected to fail because the
-current grammar is still English; no Spanish source case is expected to pass.
-The English control is the only expected-success control in the baseline.
+The Spanish expected-outcome corpus is
+[tests/corpus/spanish-m0](tests/corpus/spanish-m0/README.md), recorded in
+`tests/corpus/spanish-m0/manifest.json`. It contains seven isolated projects:
+the M2 copular assertion, the M4 fully Spanish vocabulary variant, and M5 cases
+for declarations/object creation, properties/relations, rules/phrases,
+actions/command grammar, and text substitutions.
+
+At M0 every case is expected to fail with `unsupported-spanish-syntax`; no
+Spanish source case is expected to pass, and the manifest's `supported` list is
+empty by design. Expected failures are normal source-level translation
+failures, not missing resources, crashes, or internal errors. The expected
+outcomes are updated only when the corresponding grammar or vocabulary work
+lands.
+
+Run the corpus through the baseline runner described above. Expected and
+observed at M0: the compiler suite passes, the English control passes, and all
+seven Spanish cases fail as expected.
 
 ## Known limitations
 
@@ -197,23 +257,24 @@ The English control is the only expected-success control in the baseline.
   `Spanish Language` extension are not needed and are not wired.
 - Spanish source vocabulary for kinds, actions, relations, rules, and
   properties is not translated; English library identifiers remain in use.
-- The Spanish expected-outcome corpus and the baseline runner are not yet
-  implemented (E0-T04 and E0-T05).
+- The Spanish corpus has one representative case per target family; it is not a
+  comprehensive Spanish syntax suite.
 - The Spanish play-language track is M6; it is not part of M0 and is not
   required for the written-only baseline.
 - The current Spanish bundle has no `Index.txt`. Builds log a non-fatal
   "Failed to load localisation file" diagnostic in the debug log even when
-  translation succeeds; the baseline runner must classify this warning
-  explicitly.
+  translation succeeds; the baseline runner explicitly counts and ignores this
+  warning while treating any other localisation load failure as an
+  infrastructure error.
 - No CI job is configured for this baseline yet.
 - The workspace root, the current `Prueba` project, and the design docs are not
   under version control.
 
 ## Follow-up baseline updates
 
-E0-T04 and E0-T05 add the Spanish expected-outcome corpus command, its expected
-results, and the runner's success-detection method to this manifest. Those are
-follow-up updates after E0-T01, not prerequisites for accepting this manifest.
+E0-T04 and E0-T05 added the Spanish expected-outcome corpus, its expected
+results, and the runner's success-detection method to this manifest. E0-T06
+refreshes the grammar-repository stack pins at the M0 gate.
 
 ## Changing the baseline
 

@@ -23,6 +23,11 @@ The frozen English-syntax control is
 [tests/controls/english-basic](tests/controls/english-basic/README.md). It must
 keep building while Spanish grammar work proceeds.
 
+The Spanish expected-outcome corpus is
+[tests/corpus/spanish-m0](tests/corpus/spanish-m0/README.md). The baseline
+runner is [tools/run-baseline.sh](tools/run-baseline.sh); run it from this
+repository root with `./tools/run-baseline.sh`.
+
 The pinned English grammar reference is
 [grammar/english-10.2.preform](grammar/english-10.2.preform); it is a reference
 artifact and is not loaded by Inform.
