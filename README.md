@@ -8,9 +8,9 @@ It's still in a very rough state.
 The main goal is to enable people whose native language is Spanish to write interactive fiction in their own mother
 tonge, hopefully lowering the entry barrier to the world of IF.
 
-The grammar is bilingual by design: English-syntax extensions and packages remain
-usable with Spanish source, so Spanish writers can keep using the existing
-extension ecosystem.
+The grammar is designed to stay bilingual: English-syntax extensions and packages
+must remain usable once the Spanish layer is built, so Spanish writers can keep
+using the existing extension ecosystem.
 
 For the Spanish language of play, it is intended to be used with Sebastián
 Argañaraz's [Spanish extension](https://github.com/sarganar/I7-Spanish). The

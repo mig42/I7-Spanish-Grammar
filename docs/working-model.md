@@ -14,19 +14,21 @@ There are three tracks, and only the third is blocked by both of the others:
 | Track | What it does | Needs | Does not need |
 |---|---|---|---|
 | **LOS** | Spanish source grammar and source vocabulary; the game interface can stay English | Bilingual grammar; compiler changes identified in the LOS plan | Sebastian's kit or extension |
-| **LOP** | Spanish runtime text and command parsing; source can stay English | A language bundle with `played` support; the ported kit and extension | New Spanish source grammar rules |
+| **LOP** | Spanish runtime text and command parsing; source can stay English in the intermediate LOP-only configuration | A language bundle with `played` support; the ported kit and extension | New Spanish source grammar rules |
 | **Both** | Source and play both in Spanish | Both tracks, plus the compiler fix for the missing English natural-language value | — |
 
 The current bundle supports only `written`, so Inform does not pull in
 `SpanishLanguageKit` or Sebastian's extension. That is not a pause on LOS work;
 it is the normal configuration for developing the grammar while keeping the
-language of play English. Only the "Both" track waits for the LOP port and the
-language-value fix.
+language of play English. The English-source + Spanish-LOP setup is an
+intermediate development configuration; the M6 target is the "Both" track, which
+waits for the LOP port and the language-value fix.
 
 The three header forms map to those tracks:
 
 - `(written in Spanish)`: LOS track; English LOP; no play pack.
-- `(in Spanish)`: LOP track; English source; needs the ported play pack.
+- `(in Spanish)`: LOP track; English source (intermediate development
+  configuration); needs the ported play pack.
 - `(written in Spanish, played in Spanish)`: both tracks; the M6 target,
   currently blocked by the play-kit port and the natural-language-value fix.
 
@@ -40,8 +42,8 @@ dependency table groups the two under the LOS side. The
 [M4 milestone](https://github.com/mig42/I7-Spanish-Grammar/milestones) track it
 because it is mostly language design and alias/vocabulary work. The strategy is
 a Spanish alias layer over English-canonical Basic Inform and Standard Rules;
-the libraries are not translated, so English-syntax extensions and packages
-remain usable from Spanish source.
+the libraries will not be translated, and English-syntax extensions and packages
+must remain usable from Spanish source.
 
 ## Working model
 

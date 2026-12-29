@@ -39,9 +39,9 @@ C semantics are keyed by production number. Details are in
 [Building the bilingual grammar](bilingual-grammar.md).
 
 This keeps the English libraries and existing extensions compiling while
-Spanish coverage grows. A Spanish-only grammar is viable only after the English
-source that must be parsed is translated or the compiler gains per-source
-language support.
+Spanish coverage grows. A Spanish-only grammar would need either translated
+libraries and extensions or per-source-language compiler support; the project
+keeps the grammar bilingual instead.
 
 The current Spanish language bundle in this repository is the blank version of
 this idea: the English grammar is active under `language Spanish`, and every
@@ -66,15 +66,15 @@ grammar, and adaptive text. It is not a full Spanish source translation of
 Basic Inform or Standard Rules, and it does not give source-level Spanish names
 to the standard actions and rules.
 
-The target is the bilingual grammar, reached in stages:
+The target is the bilingual grammar. Its scope has three levels:
 
 - **Bilingual stepping stone:** Spanish sentence structure, but English library
   vocabulary in source. This is much smaller and useful for parser work.
 - **Spanish source vocabulary:** add Spanish aliases for the library's kinds,
   actions, relations, and rule names. Basic Inform and Standard Rules remain in
-  English. This is a separate, substantial track.
+  English. This is a separate, substantial workstream.
 - **Full Spanish implementation:** Spanish LOS and LOP together, using the
-  Spanish alias layer and the ported play pack. Libraries are not translated.
+  Spanish alias layer and the ported play pack. Libraries will not be translated.
 
 Translated libraries are excluded: they would deny Spanish writers access to
 English-syntax extensions and packages, and would be an unsustainable
@@ -340,18 +340,17 @@ gap explicitly identified.
 Exit: Spanish morphology works for the vertical slice without regressing
 English.
 
-### Phase 4 - Vocabulary and libraries
+### Phase 4 - Source vocabulary
 
 Run this as a separate track, because it is mostly vocabulary design and alias
 work rather than compiler work.
 
 - Inventory the source-level names authors need: kinds, relations, standard
   actions, rulebooks, rule names, use options.
-- Keep Basic Inform and Standard Rules in English and provide a Spanish
-  alias/vocabulary layer for their concepts. Translated libraries are excluded:
-  they would prevent Spanish writers from using English-syntax extensions and
-  packages, and would be an unsustainable translation and support burden. An
-  alias layer does not remove the need to understand the English rule structure.
+- Keep Basic Inform and Standard Rules in English and build the Spanish
+  alias/vocabulary layer. Do not translate the libraries (see the
+  [settled direction](README.md#settled-direction)). An alias layer does not
+  remove the need to understand the English rule structure.
 - Keep English identifiers and English-syntax extensions and packages usable
   from Spanish-source games; test a representative extension.
 - Keep Sebastian's runtime translations (LOP) separate from the source
@@ -377,8 +376,8 @@ fixtures, and a Spanish example.
 
 - Port the play-language kit and extension (M6).
 - Fix the compiler blockers for an LOS equal to a non-English LOP.
-- Keep Basic Inform and Standard Rules in English; no translated libraries are
-  maintained. Maintain the Spanish source-vocabulary alias layer instead.
+- Keep Basic Inform and Standard Rules in English; no translated libraries will
+  be maintained. Maintain the Spanish source-vocabulary alias layer instead.
 - Track each Inform release's English grammar changes and merge them.
 
 Exit for a full Spanish implementation: a story can be written in Spanish,

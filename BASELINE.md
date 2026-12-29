@@ -290,7 +290,8 @@ workspace root is not under version control.
 - The language of play is English. `SpanishLanguageKit` and Sebastian Arg's
   `Spanish Language` extension are not needed and are not wired.
 - Spanish source vocabulary for kinds, actions, relations, rules, and
-  properties is not translated; English library identifiers remain in use.
+  properties has no alias layer yet, so English library identifiers remain in
+  use. Basic Inform and Standard Rules remain English.
 - The Spanish corpus has one representative case per target family; it is not a
   comprehensive Spanish syntax suite.
 - The Spanish play-language track is M6; it is not part of M0 and is not
