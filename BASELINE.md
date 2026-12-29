@@ -27,7 +27,9 @@ from earlier work.
 | English grammar reference | `grammar/english-10.2.preform`; SHA-256 `2caff389d72abcaadad40d1e8eb395b0f0fdf63f8aa9dc039762883f45307106` | Exact copy of the generated English grammar at `inform` commit `1f14b4730`; not loaded by Inform |
 
 The workspace root is not a Git repository. The `Prueba.inform` project,
-`Prueba.materials`, and the workspace `docs/` are outside version control.
+`Prueba.materials`, and the wider workspace design and plan notes are outside
+version control. The implementation guides under
+[docs/](docs/README.md) are versioned in this repository.
 
 The E0 grammar-repository stack revisions are:
 
@@ -299,8 +301,8 @@ workspace root is not under version control.
   warning while treating any other localisation load failure as an
   infrastructure error.
 - No CI job is configured for this baseline yet.
-- The workspace root, the current `Prueba` project, and the design docs are not
-  under version control.
+- The workspace root and the current `Prueba` project are not under version
+  control; the implementation guides in [docs/](docs/README.md) are versioned.
 
 ## Follow-up baseline updates
 
