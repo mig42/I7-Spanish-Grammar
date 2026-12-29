@@ -23,10 +23,77 @@ from earlier work.
 | `inweb` | Commit `43c9a871` | Detached checkout |
 | `intest` | Branch `master`, commit `00857f4` | Has a local platform modification, described below |
 | `I7-Spanish` | Branch `r10.1`, commit `927cd46` | Has one local uncommitted modification, described below; no 10.2 branch or release upstream |
-| `I7-Spanish-Grammar` | Base `main` at `50a0b88`; E0-T03 fixture `b0a320b` on `e0-t03-english-control`; this manifest on `e0-t01-baseline-manifest` | The language bundle is unchanged from `50a0b88` |
+| `I7-Spanish-Grammar` | Base `main` at `50a0b88`; E0 stack revisions recorded below | The language bundle is unchanged from `50a0b88` |
+| English grammar reference | `grammar/english-10.2.preform`; SHA-256 `2caff389d72abcaadad40d1e8eb395b0f0fdf63f8aa9dc039762883f45307106` | Exact copy of the generated English grammar at `inform` commit `1f14b4730`; not loaded by Inform |
 
 The workspace root is not a Git repository. The `Prueba.inform` project,
 `Prueba.materials`, and the workspace `docs/` are outside version control.
+
+The E0 grammar-repository stack revisions are:
+
+| Branch | Revision |
+|---|---|
+| `e0-t03-english-control` | `b0a320b` |
+| `e0-t01-baseline-manifest` | `742d4c5` |
+| `e0-t02-english-grammar-baseline` | this commit |
+
+If the stack is merged with squash or rebase, these IDs change; refresh this
+table at the M0 gate.
+
+## English grammar baseline
+
+The English grammar reference is:
+
+```text
+grammar/english-10.2.preform
+```
+
+The English grammar is generated during an Inform build, not tracked source.
+It was copied from the generated artifact:
+
+```text
+inform/inform7/Tangled/Syntax.preform
+```
+
+produced by building `inform` at commit `1f14b4730`. The build script
+`inform/scripts/inform.mkscript` copies that artifact to the English Language
+extension's `Materials/Languages/English/Syntax.preform`; that extension copy is
+also generated and is ignored by `inform/.gitignore`. The tracked grammar
+source is the compiler's `.w` files.
+
+The reference is outside `I7-materials`, so Inform does not load it as a
+language resource. It is a reference artifact for diffs and for the
+production-structure checks planned in E1. It intentionally retains the
+generated file's whitespace; do not reformat it.
+
+The current Spanish grammar is derived from this reference. Verify the
+relationship with this command, run from the grammar repository root:
+
+```bash
+diff -u \
+  <(sed 's/^language English$/language Spanish/' grammar/english-10.2.preform) \
+  I7-materials/Languages/Spanish/Syntax.preform
+```
+
+The command must produce no differences. At this baseline the only textual
+difference between the reference and the Spanish file is that language line.
+Do not edit the reference to carry Spanish changes.
+
+To compare against a future Inform release, build that revision and run from
+the grammar repository root:
+
+```bash
+diff -u \
+  grammar/english-10.2.preform \
+  /path/to/new-inform/inform7/Tangled/Syntax.preform
+```
+
+When adopting the new reference, copy its generated grammar into
+`grammar/english-10.2.preform` only if deliberately replacing the 10.2
+baseline; otherwise add a version-named reference such as
+`grammar/english-<version>.preform`, update the path and SHA-256 in this
+manifest, and rerun the Spanish relationship diff before adapting the Spanish
+grammar.
 
 ## Local environment changes
 
@@ -139,7 +206,6 @@ The English control is the only expected-success control in the baseline.
   translation succeeds; the baseline runner must classify this warning
   explicitly.
 - No CI job is configured for this baseline yet.
-- The English Preform reference is not pinned in this commit; E0-T02 adds it.
 - The workspace root, the current `Prueba` project, and the design docs are not
   under version control.
 
