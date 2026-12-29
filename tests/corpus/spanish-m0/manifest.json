@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "baseline": "M0",
+  "language_of_syntax": "Spanish",
+  "language_of_play": "English",
+  "supported": [],
+  "note": "At M0 the Spanish Syntax.preform is an English copy, so no Spanish source case is expected to pass. The supported list is empty by design. Expected failures must be source-level translation or grammar problems; infrastructure failures are not acceptable expected outcomes.",
+  "cases": [
+    {
+      "id": "m2-copular-assertion",
+      "project": "m2-copular-assertion.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M2",
+      "note": "Simple copular assertion with Spanish articles and word order. The kind remains the English library word room, per the M2 stepping-stone slice; no Spanish vocabulary is assumed."
+    },
+    {
+      "id": "m4-vocabulary-copular",
+      "project": "m4-vocabulary-copular.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M4",
+      "note": "The fully Spanish version of the copular assertion: habitación must resolve to the room kind through the Spanish source-vocabulary layer."
+    },
+    {
+      "id": "m5-declarations-object-creation",
+      "project": "m5-declarations-object-creation.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M5",
+      "note": "Existential object declaration with location: an author-named table in an author-named kitchen."
+    },
+    {
+      "id": "m5-properties-relations",
+      "project": "m5-properties-relations.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M5",
+      "note": "estar with a support relation (sobre) between two author-named objects."
+    },
+    {
+      "id": "m5-rules-phrases",
+      "project": "m5-rules-phrases.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M5",
+      "note": "A before rule about the built-in player using Antes de and a decir phrase; there is no declaration preamble."
+    },
+    {
+      "id": "m5-actions-command-grammar",
+      "project": "m5-actions-command-grammar.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M5",
+      "note": "Declares a new action applying to one thing and a Spanish Entender ... como command grammar line."
+    },
+    {
+      "id": "m5-text-substitutions",
+      "project": "m5-text-substitutions.inform",
+      "expected_outcome": "fail",
+      "failure_category": "unsupported-spanish-syntax",
+      "target_milestone": "M5",
+      "note": "A Para decir text substitution and an Al empezar rule that uses it inline."
+    }
+  ]
+}
