@@ -131,6 +131,11 @@ these is needed:
    Spanish-only grammar. This is the cleanest conceptual result but the largest
    maintenance burden.
 
+The project's direction is option 1: the bilingual grammar. Option 3 is rejected
+because it would stop Spanish writers from using existing English-syntax
+extensions and packages, and would be an ongoing translation and support
+burden.
+
 ## Practical position
 
 - From a language standpoint, if you write source in English and play in
@@ -138,23 +143,26 @@ these is needed:
   10.2 compatibility). The only automatic additions are the Spanish play kit
   and its extension, which are supposed to be there.
 - If you write source in Spanish, use the bilingual Spanish grammar and keep
-  English available for libraries and extensions. That is the current
-  direction of this grammar repository, with the caveat that its Spanish layer
-  is not built yet.
-- Do not switch to a Spanish-only grammar until the source libraries and the
-  desired extensions have been translated, or until per-extension language
-  support exists.
-- A full Spanish LOS + Spanish LOP build remains blocked by the missing English
-  natural-language value in addition to the play-kit port.
+  English available for libraries and extensions. That is the settled
+  direction of this grammar repository, so Spanish writers can keep using
+  English-syntax extensions and packages; the Spanish layer is still being
+  built.
+- Do not switch to a Spanish-only grammar. It would reject English-syntax
+  Basic Inform, Standard Rules, and extensions; the bilingual grammar is the
+  supported direction.
+- M6 requires Spanish for both LOS and LOP. The full build is currently blocked
+  by the missing English natural-language value and the play-kit port; both are
+  M6 work.
 
-For the current repository, that means:
+For this repository, that means:
 
 - `(written in Spanish)` + English LOP: valid current smoke setup; no Spanish
   kit or extension is pulled in.
 - `(in Spanish)` + English LOS: the realistic route for porting Sebastian's
   play pack now.
-- `(written in Spanish, played in Spanish)`: deferred until the compiler
-  natural-language-value issue and the M6 play-kit port are resolved; see
+- `(written in Spanish, played in Spanish)`: the M6 target; currently blocked
+  until the compiler natural-language-value issue and the M6 play-kit port are
+  resolved; see
   [the working model](working-model.md) and the
   [M6 milestone](https://github.com/mig42/I7-Spanish-Grammar/milestones).
 

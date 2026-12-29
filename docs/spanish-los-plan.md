@@ -66,16 +66,20 @@ grammar, and adaptive text. It is not a full Spanish source translation of
 Basic Inform or Standard Rules, and it does not give source-level Spanish names
 to the standard actions and rules.
 
-Decide early which of these is the target:
+The target is the bilingual grammar, reached in stages:
 
 - **Bilingual stepping stone:** Spanish sentence structure, but English library
   vocabulary in source. This is much smaller and useful for parser work.
-- **Spanish source vocabulary:** translate or alias the library's kinds,
-  actions, relations, and rule names. This is a separate, substantial track.
-- **Full Spanish implementation:** also translate Basic Inform and Standard
-  Rules, and make Basic Inform's non-English assumptions work.
+- **Spanish source vocabulary:** add Spanish aliases for the library's kinds,
+  actions, relations, and rule names. Basic Inform and Standard Rules remain in
+  English. This is a separate, substantial track.
+- **Full Spanish implementation:** Spanish LOS and LOP together, using the
+  Spanish alias layer and the ported play pack. Libraries are not translated.
 
-Do not promise a usable Spanish authoring language on grammar work alone.
+Translated libraries are excluded: they would deny Spanish writers access to
+English-syntax extensions and packages, and would be an unsustainable
+translation and support burden. Do not promise a usable Spanish authoring
+language on grammar work alone.
 
 ## What to inspect
 
@@ -233,8 +237,9 @@ source of tables, not a drop-in Spanish LOS.
    with no Spanish production fails even though it has an English definition.
    The current copy works only because it puts all English rules under
    `language Spanish`.
-2. **Translating the grammar but not the vocabulary.** The libraries still name
-   kinds, actions, and rules in English.
+2. **Assuming the grammar supplies the vocabulary.** The libraries still name
+   kinds, actions, and rules in English; the Spanish alias layer is separate
+   work.
 3. **Missing internal table contracts.** Internal nonterminals cannot be
    replaced by Preform rules; their tables must have the expected shape.
 4. **Assuming Spanish is like English morphologically.** Gender, adjective
@@ -319,7 +324,7 @@ whole sentence grammar.
 
 If the test needs an English kind name (`room` rather than `habitación`), keep
 it and record the vocabulary debt; do not make the first grammar test depend on
-a full library translation.
+a full Spanish vocabulary layer.
 
 Exit: one Spanish sentence structure compiles, with the library vocabulary
 gap explicitly identified.
@@ -337,16 +342,20 @@ English.
 
 ### Phase 4 - Vocabulary and libraries
 
-Run this as a separate track, because it is mostly translation rather than
-compiler work.
+Run this as a separate track, because it is mostly vocabulary design and alias
+work rather than compiler work.
 
 - Inventory the source-level names authors need: kinds, relations, standard
   actions, rulebooks, rule names, use options.
-- Choose between translating Basic Inform/Standard Rules and maintaining a
-  Spanish alias/vocabulary layer. The alias layer is cheaper initially but does
-  not remove the need to understand the English rule structure.
-- Keep Sebastian's runtime translations separate from source-level library
-  translations; they solve different problems.
+- Keep Basic Inform and Standard Rules in English and provide a Spanish
+  alias/vocabulary layer for their concepts. Translated libraries are excluded:
+  they would prevent Spanish writers from using English-syntax extensions and
+  packages, and would be an unsustainable translation and support burden. An
+  alias layer does not remove the need to understand the English rule structure.
+- Keep English identifiers and English-syntax extensions and packages usable
+  from Spanish-source games; test a representative extension.
+- Keep Sebastian's runtime translations (LOP) separate from the source
+  vocabulary layer; they solve different problems.
 
 Exit: a documented, tested answer to "what words can a Spanish author write, and
 what do they mean?"
@@ -361,17 +370,21 @@ Add sentence families incrementally:
 4. actions and command grammar definitions;
 5. text substitution, descriptions, and adaptive text.
 
-Each family needs English regression tests and a Spanish example.
+Each family needs English regression tests, the representative English extension
+fixtures, and a Spanish example.
 
 ### Phase 6 - Full Spanish LOP and maintenance
 
 - Port the play-language kit and extension (M6).
 - Fix the compiler blockers for an LOS equal to a non-English LOP.
-- Decide whether to maintain translated Basic Inform/Standard Rules permanently.
+- Keep Basic Inform and Standard Rules in English; no translated libraries are
+  maintained. Maintain the Spanish source-vocabulary alias layer instead.
 - Track each Inform release's English grammar changes and merge them.
 
 Exit for a full Spanish implementation: a story can be written in Spanish,
-played in Spanish, and uses Spanish names for the standard vocabulary.
+played in Spanish, and uses Spanish names for the standard vocabulary. M6
+requires both the Spanish language of syntax and the Spanish language of play;
+English source + Spanish LOP is only an intermediate development configuration.
 
 ## Practical first steps
 
@@ -383,8 +396,8 @@ played in Spanish, and uses Spanish names for the standard vocabulary.
    reaches.
 4. Add the smallest production-preserving Spanish form that changes its parse,
    while keeping the English sentence working.
-5. Write down the vocabulary gap separately. Do not mix grammar and library
-   translation in the same change unless the change is small and testable.
+5. Write down the vocabulary gap separately. Do not mix grammar and vocabulary
+   work in the same change unless the change is small and testable.
 
 This ordering keeps progress measurable: every stage should leave a compiling
 project and a working English control.

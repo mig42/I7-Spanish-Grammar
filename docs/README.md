@@ -9,6 +9,16 @@ compiler. Project planning is tracked in GitHub:
 - [Baseline manifest](../BASELINE.md)
 - [Repository README](../README.md)
 
+## Settled direction
+
+- The Spanish grammar stays bilingual: Basic Inform, Standard Rules, and
+  English-syntax extensions and packages remain usable with Spanish source.
+- Source vocabulary is a Spanish alias layer over English-canonical libraries.
+  Basic Inform and Standard Rules are not translated.
+- M6 requires Spanish for both the language of syntax and the language of play;
+  English source + Spanish play is only an intermediate development
+  configuration.
+
 ## Guides
 
 - [Working model](working-model.md) - language selection (LOS/LOP), Preform

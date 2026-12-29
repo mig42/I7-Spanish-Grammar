@@ -27,17 +27,21 @@ The three header forms map to those tracks:
 
 - `(written in Spanish)`: LOS track; English LOP; no play pack.
 - `(in Spanish)`: LOP track; English source; needs the ported play pack.
-- `(written in Spanish, played in Spanish)`: both tracks; currently deferred.
+- `(written in Spanish, played in Spanish)`: both tracks; the M6 target,
+  currently blocked by the play-kit port and the natural-language-value fix.
 
-Milestones M0-M5 cover the LOS track. The LOP track is M6 and is not a
-dependency for M0-M5.
+Milestones M0-M5 cover the LOS track. M6 covers the LOP track and the combined
+Spanish LOS + LOP target; it is not a dependency for M0-M5.
 
 Source vocabulary—the Spanish names for kinds, actions, relations, rules, and
 properties—is a distinct workstream from source grammar, even though the
 dependency table groups the two under the LOS side. The
 [E4 epic](https://github.com/mig42/I7-Spanish-Grammar/issues/13) and
 [M4 milestone](https://github.com/mig42/I7-Spanish-Grammar/milestones) track it
-because it is mostly language design and translation/alias work.
+because it is mostly language design and alias/vocabulary work. The strategy is
+a Spanish alias layer over English-canonical Basic Inform and Standard Rules;
+the libraries are not translated, so English-syntax extensions and packages
+remain usable from Spanish source.
 
 ## Working model
 
