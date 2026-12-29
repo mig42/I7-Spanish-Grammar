@@ -79,7 +79,7 @@ Spanish LOP -> SpanishLanguageKit -> Spanish Language by Sebastian Arg
 
 It is not parsed "in Spanish". It is parsed with the project's active grammar.
 With the current English-copy Spanish grammar, it parses as English source. A
-Spanish-only grammar would reject it; the grammar must remain bilingual.
+Spanish-only grammar would reject it; the grammar must be bilingual.
 Compatibility with 10.2 is a separate issue.
 
 ## Scenario table
@@ -133,7 +133,7 @@ these is needed:
    Spanish writers from using existing English-syntax extensions and packages,
    and would be an ongoing translation and support burden.
 
-The project's direction is option 1: the bilingual grammar, which is still being
+The project's direction is option 1: the bilingual grammar, which is still to be
 built.
 
 ## Practical position
