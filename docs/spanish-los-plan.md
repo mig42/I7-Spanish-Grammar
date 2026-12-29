@@ -316,14 +316,19 @@ definite article, noun, and a kind, and make its **Spanish structural words**
 parse while keeping English library vocabulary usable. Do not start with the
 whole sentence grammar.
 
+For M2 the frozen slice is `La cocina es un room.` (the M0 corpus case); do not
+add more sentence families to M2.
+
 For the first vertical slice, implement only the `ser` forms the slice requires;
 `estar` is deferred unless a concrete compiler/bootstrap requirement forces it.
 Any supported Spanish copula form maps to the existing `be` semantics only as a
 temporary implementation simplification, not as semantic equivalence. The
 copula is not assumed production-preserving; its compiler change belongs to the
-copula/bootstrap design work.
+[E7-T01 copula/bootstrap design](https://github.com/mig42/I7-Spanish-Grammar/issues/42).
 
-- Add the required production-preserving Spanish word/helper forms and tables.
+- Add the Spanish word/helper forms and tables the slice needs; keep them
+  production-preserving except for the copula change owned by E7-T01, which is
+  recorded as a registry exception.
 - Add or reuse the article, pronoun, and verb-conjugation tables needed by that
   pattern.
 - Compile both a Spanish-structured test and an English control.
@@ -333,8 +338,8 @@ If the test needs an English kind name (`room` rather than `habitación`), keep
 it and record the vocabulary debt; do not make the first grammar test depend on
 a full Spanish vocabulary layer.
 
-Exit: one Spanish sentence structure compiles, with the library vocabulary
-gap explicitly identified.
+Exit: one Spanish sentence structure compiles using the required `ser` scope,
+with the library vocabulary gap explicitly identified.
 
 ### Phase 3 - Inflections and agreement
 
@@ -356,14 +361,15 @@ work rather than compiler work.
   actions, rulebooks, rule names, use options.
 - Classify the vocabulary into temporary English gaps, intentionally retained
   English identifiers, and Spanish aliases required for M5; produce a
-  prioritised M5 target and at least one working alias (the M4 corpus case,
-  `habitación` -> `room`).
+  prioritised M5 target and at least one working alias per required
+  category/target (including the M4 corpus case, `habitación` -> `room`).
 - Keep Basic Inform and Standard Rules in English and build the Spanish
   alias/vocabulary layer. Do not translate the libraries (see the
   [settled direction](README.md#settled-direction)). An alias layer does not
   remove the need to understand the English rule structure.
-- Define how aliases are declared/loaded and their semantic identity, collision,
-  and precedence rules; test both names and keep English behavior unchanged.
+- Define how aliases are declared/loaded in a `(written in Spanish)` +
+  English-LOP project and their semantic identity, collision, and precedence
+  rules; test both names and keep English behavior unchanged.
 - Keep English identifiers and English-syntax extensions and packages usable
   from Spanish-source games; test a representative extension.
 - Keep Sebastian's runtime translations (LOP) separate from the source
@@ -386,25 +392,26 @@ Each family needs English regression tests, the representative English extension
 fixtures, and a Spanish example.
 
 M5 also needs at least one small integrated Spanish-authored acceptance story
-combining several supported features (for example rooms, a door, an object with
-a property, a rule/description, and an action/response). Choose the exact
-features after M3/M4. It must compile, pass semantic checks, use the documented
-Spanish subset, keep English LOP, and leave English controls and extension
-fixtures green.
+as a versioned fixture, combining several supported features (for example rooms,
+a door, an object with a property, a rule/description, and an action/response).
+Choose the exact features after M3/M4. It must compile, pass semantic checks,
+use the documented Spanish subset, keep English LOP, and leave English controls
+and extension fixtures green. The M5 gate must require it.
 
 ### Phase 6 - Full Spanish LOP and maintenance
 
 - Port the play-language kit and extension (M6).
 - Before the port, capture the local `Contents.w` patch (removing
-  `Web Syntax Version: 2`) as a committed patch in the maintained fork, or a
-  documented reproducible procedure as a fallback; no fresh checkout depends on
-  an undocumented local edit.
+  `Web Syntax Version: 2`) as a committed patch in the maintained fork, or,
+  only if maintaining a fork is not feasible, a documented reproducible
+  procedure as a fallback; no fresh checkout depends on an undocumented local
+  edit.
 - Fix the compiler blockers for an LOS equal to a non-English LOP.
 - Keep Basic Inform and Standard Rules in English; no translated libraries will
   be maintained. Maintain the Spanish source-vocabulary alias layer instead.
-- Run the representative English extension fixtures under `(written in Spanish,
-  played in Spanish)` plus a named non-play English extension; the mandatory
-  Spanish Language extension alone is not sufficient.
+- Run the representative English extension fixtures from E1-T06, used from a
+  Spanish-source, Spanish-play project, plus a named non-play English-syntax
+  extension; the mandatory Spanish Language extension alone is not sufficient.
 - Track each Inform release's English grammar changes and merge them.
 
 Exit for a full Spanish implementation: a story can be written in Spanish,

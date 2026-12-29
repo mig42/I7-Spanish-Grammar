@@ -2,8 +2,8 @@
 
 This repository contains the Spanish grammar for Inform 7. It targets the
 Inform 10.2 beta revision pinned in [BASELINE.md](BASELINE.md)
-(`10.2.0-beta+6Y13 'Krypton'`, compiler commit `1f14b4730`); compatibility with
-later versions has not been verified.
+(`10.2.0-beta+6Y13 'Krypton'`, compiler revision `1f14b4730` on the pinned
+`mig42/inform` fork); compatibility with later versions has not been verified.
 
 It's an experimental grammar to build on top of the new capabilities of Inform to translate the programming language.
 It's still in a very rough state.
