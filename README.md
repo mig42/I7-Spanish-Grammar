@@ -31,3 +31,15 @@ repository root with `./tools/run-baseline.sh`.
 The pinned English grammar reference is
 [grammar/english-10.2.preform](grammar/english-10.2.preform); it is a reference
 artifact and is not loaded by Inform.
+
+## Implementation guides
+
+See [docs/README.md](docs/README.md) for the working model and the guides used
+to implement Spanish source grammar: the production-preserving bilingual
+grammar method, the Spanish LOS plan, and extension compatibility notes.
+
+## Planning
+
+Milestones, epics, and tasks are tracked in the repository
+[milestones](https://github.com/mig42/I7-Spanish-Grammar/milestones) and
+[issues](https://github.com/mig42/I7-Spanish-Grammar/issues).
