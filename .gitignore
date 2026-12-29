@@ -1,0 +1,5 @@
+# Inform build products produced while running test fixtures
+tests/**/Build/
+tests/**/Index/
+tests/**/Release/
+tests/**/Extensions/Reserved/
